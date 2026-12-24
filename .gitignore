@@ -225,3 +225,5 @@ __marimo__/
 # Project data (not in git)
 AIMD_dataset_spine/
 docs/
+practice/
+.DS_Store/
