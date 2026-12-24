@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project data (not in git)
+AIMD_dataset_spine/
+docs/
