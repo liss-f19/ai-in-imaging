@@ -224,6 +224,7 @@ __marimo__/
 
 # Project data (not in git)
 AIMD_dataset_spine/
+sagittal_nii.zip
 docs/
 practice/
 runs/

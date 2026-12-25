@@ -202,7 +202,12 @@ class SagittalAugment:
 
 
 def resolve_image_path(row: pd.Series, project_root: Path, dataset_dir: Optional[Path] = None) -> Path:
-    """Resolve NIfTI path from `image_path` column or fall back to standard layout."""
+    """Resolve NIfTI path, preferring explicit `dataset_dir` (e.g. Colab local SSD)."""
+    scan = str(row["scan"])
+    if dataset_dir is not None:
+        direct = dataset_dir / scan / "SAGITTAL" / "images_nii" / f"{scan}_image.nii.gz"
+        if direct.exists():
+            return direct
     if "image_path" in row and pd.notna(row["image_path"]) and str(row["image_path"]).strip():
         raw_path = Path(str(row["image_path"]).strip())
         if raw_path.is_absolute() and raw_path.exists():
@@ -211,7 +216,6 @@ def resolve_image_path(row: pd.Series, project_root: Path, dataset_dir: Optional
         if candidate.exists():
             return candidate
     base = dataset_dir if dataset_dir is not None else project_root / "AIMD_dataset_spine"
-    scan = str(row["scan"])
     return base / scan / "SAGITTAL" / "images_nii" / f"{scan}_image.nii.gz"
 
 
