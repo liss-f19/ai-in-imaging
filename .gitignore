@@ -226,4 +226,5 @@ __marimo__/
 AIMD_dataset_spine/
 docs/
 practice/
+runs/
 .DS_Store/
