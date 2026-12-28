@@ -88,6 +88,10 @@ class ResNet18Regressor(nn.Module):
             raise ImportError("torchvision is required for ResNet18Regressor.")
         weights = tv_models.ResNet18_Weights.DEFAULT if pretrained else None
         self.backbone = tv_models.resnet18(weights=weights)
+        # Disable in-place ReLU so Grad-CAM full backward hooks do not fail on views.
+        for m in self.backbone.modules():
+            if isinstance(m, nn.ReLU):
+                m.inplace = False
         in_features = self.backbone.fc.in_features
         self.backbone.fc = nn.Sequential(
             nn.Dropout(p=dropout),
