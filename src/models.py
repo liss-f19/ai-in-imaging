@@ -46,7 +46,7 @@ class NguyenCNN(nn.Module):
 
         self.conv5 = nn.Conv2d(16, 32, kernel_size=1, stride=1, padding=0)
         self.drop = nn.Dropout(p=dropout)
-        self.relu = nn.ReLU(inplace=True)
+        self.relu = nn.ReLU(inplace=False)
 
         flat_dim = self._infer_flat_dim(img_size)
         self.fc1 = nn.Linear(flat_dim, 256)
